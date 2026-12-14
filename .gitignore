@@ -1,7 +1,12 @@
+venv/
+__pycache__/
+db.sqlite3
+media/
+.env
+config/secrets_locaux.py
 # Environnement virtuel
 venv/
 .venv/
-env/
 
 # Python
 __pycache__/
@@ -9,15 +14,8 @@ __pycache__/
 
 # Django
 db.sqlite3
-media/
-staticfiles/
-
-# Fichiers sensibles
 .env
-config/secrets_locaux.py
-
-# Modèles IA volumineux
-constats/ia/modeles/
+staticfiles/
 
 # IDE
 .vscode/
@@ -25,4 +23,6 @@ constats/ia/modeles/
 
 # Système
 .DS_Store
-Thumbs.db
+
+# Modèles IA (à ignorer si volumineux)
+constats/ia/modeles/
