@@ -2,6 +2,7 @@ annotated-doc==0.0.6
 annotated-types==0.8.0
 anyio==4.16.0
 asgiref==3.13.0
+charset-normalizer==3.5.2
 click==8.5.1
 cloudpickle==3.1.2
 colorama==0.4.6
@@ -30,9 +31,10 @@ pydantic_core==2.50.4
 Pygments==2.21.0
 PyYAML==6.0.3
 regex==2026.11.9
+reportlab==5.1.0
 rich==15.0.0
 safetensors==0.8.0
-scikit-learn==1.9.1
+scikit-learn==1.6.1
 scipy==1.18.1
 setuptools==84.2.1
 shellingham==1.5.4

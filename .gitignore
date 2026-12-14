@@ -23,3 +23,6 @@ staticfiles/
 
 # Système
 .DS_Store
+
+# Modèles IA (à ignorer si volumineux)
+constats/ia/modeles/
