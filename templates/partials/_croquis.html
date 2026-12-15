@@ -1,0 +1,12 @@
+{# Le croquis du constat : A et B au point d'impact #}
+<svg viewBox="{{ cadre|default:'0 0 1200 260' }}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-600 130H1800" stroke="#fff" stroke-width="7" stroke-dasharray="64 48" opacity=".9"/>
+    <path d="M-600 18H1800M-600 242H1800" stroke="#fff" stroke-width="4" opacity=".35"/>
+    <g class="arrive-a"><g transform="translate(375 112) rotate(-5)">{% include 'partials/_voiture.html' with couleur='#2f6bea' trait='#fff' %}
+        <text x="84" y="56" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">A</text></g></g>
+    <g class="arrive-b"><g transform="translate(806 170) rotate(192)">{% include 'partials/_voiture.html' with couleur='#ffc928' trait='#1b2229' %}
+        <text x="84" y="56" text-anchor="middle" font-size="36" font-weight="900" fill="#1b2229" transform="rotate(180 84 44)">B</text></g></g>
+    <g class="impact" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+        <path d="M591 78l-9-28M612 74l8-30M570 92l-22-18M592 190l-8 28M614 188l10 26"/>
+    </g>
+</svg>

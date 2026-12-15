@@ -1,0 +1,49 @@
+<section class="carte bloc">
+    <h2>Vos informations</h2>
+    <div class="ligne-2">
+        {% include 'partials/champ.html' with field=partie_form.prenom %}
+        {% include 'partials/champ.html' with field=partie_form.nom %}
+    </div>
+    {% include 'partials/champ.html' with field=partie_form.adresse %}
+    <div class="ligne-2">
+        {% include 'partials/champ.html' with field=partie_form.telephone %}
+        {% include 'partials/champ.html' with field=partie_form.numero_permis %}
+    </div>
+</section>
+
+<section class="carte bloc">
+    <h2>Votre véhicule</h2>
+    <div class="ligne-2">
+        {% include 'partials/champ.html' with field=vehicule_form.marque %}
+        {% include 'partials/champ.html' with field=vehicule_form.modele %}
+    </div>
+    {% include 'partials/champ.html' with field=vehicule_form.immatriculation %}
+    <div class="ligne-2">
+        {% include 'partials/champ.html' with field=vehicule_form.compagnie_assurance %}
+        {% include 'partials/champ.html' with field=vehicule_form.numero_police %}
+    </div>
+    {% include 'partials/champ.html' with field=vehicule_form.degats %}
+</section>
+
+<section class="carte bloc">
+    <h2>{{ titre_photos|default:"Photos des dommages" }}</h2>
+    {% with field=photos_form.photos %}
+    <div class="field{% if field.errors %} a-erreur{% endif %}">
+        <div class="depot">
+            <svg viewBox="0 0 46 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10h9l4-7h14l4 7h9v25H3z"/><circle cx="23" cy="21" r="7.5"/>
+            </svg>
+            <label for="{{ field.id_for_label }}"><strong>Choisissez vos photos ou déposez-les ici</strong></label>
+            {{ field }}
+        </div>
+        <div class="apercus"></div>
+        <small>{{ field.help_text }}</small>
+        {% for erreur in field.errors %}<p class="erreur">{{ erreur }}</p>{% endfor %}
+    </div>
+    {% endwith %}
+</section>
+
+<section class="carte bloc">
+    <h2>Votre version des faits</h2>
+    {% include 'partials/champ.html' with field=partie_form.circonstances %}
+</section>

@@ -1,32 +1,39 @@
 {% extends 'base.html' %}
 {% block title %}Modifier ma partie · e-Constat{% endblock %}
+{% block conteneur_classe %}conteneur-moyen{% if partie.role == 'B' %} formulaire-b{% endif %}{% endblock %}
 {% block content %}
 
-<h1>Modifier ma partie · {{ constat.code }}</h1>
-
-<form method="post" enctype="multipart/form-data" class="carte bloc formulaire-modif">    {% csrf_token %}
-    <h2>Mes informations</h2>
-    {{ partie_form.as_p }}
-    <h2>Mon véhicule</h2>
-    {{ vehicule_form.as_p }}
-    <h2>Ajouter des photos</h2>
-    {{ photos_form.as_p }}
-    <button type="submit" class="btn btn-b">Enregistrer</button>
-    <a href="{% url 'constat_detail' constat.code %}">Annuler</a>
-</form>
+<div class="entete-role{% if partie.role == 'B' %} entete-b{% endif %}">
+    <svg viewBox="-4 -8 206 104" aria-hidden="true">{% include 'partials/_voiture.html' with couleur='#fff' trait='#1b2229' %}</svg>
+    <div>
+        <h1>Modifier ma partie</h1>
+        <p>Constat <span class="plaque">{{ constat.code }}</span></p>
+    </div>
+</div>
 
 {% if partie.photos.all %}
 <section class="carte bloc">
     <h2>Mes photos</h2>
-    {% for photo in partie.photos.all %}
-    <form method="post" action="{% url 'photo_supprimer' photo.pk %}" style="display:inline-block; margin:6px;">
-        {% csrf_token %}
-        <img src="{{ photo.image.url }}" width="140" alt="Photo"><br>
-        <button type="submit" class="btn-lien"
-                onclick="return confirm('Supprimer cette photo ?');">Supprimer</button>
-    </form>
-    {% endfor %}
+    <div class="mes-photos">
+        {% for photo in partie.photos.all %}
+        <form method="post" action="{% url 'photo_supprimer' photo.pk %}" data-confirmer="Supprimer cette photo ?">
+            {% csrf_token %}
+            <img src="{{ photo.image.url }}" alt="Photo {{ forloop.counter }} des dommages">
+            <button type="submit" class="btn-lien btn-supprimer">Supprimer</button>
+        </form>
+        {% endfor %}
+    </div>
 </section>
 {% endif %}
 
+<form method="post" enctype="multipart/form-data" novalidate data-analyse>
+    {% csrf_token %}
+
+    {% include 'constats/_champs_partie.html' with titre_photos='Ajouter des photos' %}
+
+    <div class="actions-form">
+        <a class="btn btn-contour" href="{% url 'constat_detail' constat.code %}">Annuler</a>
+        <button type="submit" class="btn btn-{{ partie.role|lower }}">Enregistrer</button>
+    </div>
+</form>
 {% endblock %}

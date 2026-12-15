@@ -5,19 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}e-Constat{% endblock %}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+    <link rel="preload" href="{% static 'fonts/overpass-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
 </head>
 <body>
     <header class="topbar">
         <div class="topbar-inner">
             <a class="logo" href="{% url 'home' %}">
-                <span class="logo-marque" aria-hidden="true"><i></i><i></i></span>
+                <svg viewBox="0 0 38 26" aria-hidden="true">
+                    <path d="M2 3h13l5 10-5 10H2z" fill="#1a4fc0"/><path d="M36 3H19l5 10-5 10h17z" fill="#ffc928"/>
+                </svg>
                 e-Constat
             </a>
-                       <nav class="nav">
+            <nav class="nav" aria-label="Navigation principale">
                 {% if user.is_authenticated %}
                     {% if user.is_superuser or user.role == 'admin' %}
                         <a href="{% url 'mes_constats' %}">Constats</a>
@@ -40,7 +40,7 @@
 
     <main class="conteneur {% block conteneur_classe %}{% endblock %}">
         {% if messages %}
-        <ul class="messages">
+        <ul class="messages" role="status">
             {% for message in messages %}
             <li class="{{ message.tags }}">{{ message }}</li>
             {% endfor %}
@@ -49,5 +49,17 @@
 
         {% block content %}{% endblock %}
     </main>
+
+    <footer class="pied">
+        <p>L'analyse automatique des photos est une aide à la vérification, jamais une preuve de fraude.</p>
+    </footer>
+
+    <div class="attente" id="attente" role="status" hidden>
+        <div class="attente-route"><svg viewBox="-4 -8 206 104" aria-hidden="true">{% include 'partials/_voiture.html' with couleur='#ffc928' trait='#1b2229' %}</svg></div>
+        <strong>Analyse de vos photos en cours</strong>
+        <p>Gardez cette page ouverte. La première analyse peut prendre environ une minute.</p>
+    </div>
+
+    <script src="{% static 'js/app.js' %}?v=2"></script>
 </body>
 </html>

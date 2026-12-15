@@ -4,14 +4,14 @@
 {% block content %}
 
 <div class="entete-role">
-    <span class="entete-lettre">A</span>
+    <svg viewBox="-4 -8 206 104" aria-hidden="true">{% include 'partials/_voiture.html' with couleur='#fff' trait='#1a4fc0' %}</svg>
     <div>
         <h1>Nouveau constat</h1>
-        <p>Vous êtes le conducteur A. Le code du constat est envoyé à l'autre conducteur si vous saisissez son e-mail.</p>
+        <p>Vous êtes le conducteur A. L'autre conducteur reçoit le code si vous indiquez son e-mail.</p>
     </div>
 </div>
 
-<form method="post" enctype="multipart/form-data" novalidate>
+<form method="post" enctype="multipart/form-data" novalidate data-analyse>
     {% csrf_token %}
 
     <section class="carte bloc">
@@ -23,45 +23,10 @@
         {% include 'partials/champ.html' with field=constat_form.email_b %}
     </section>
 
-    <section class="carte bloc">
-        <h2>Vos informations</h2>
-        <div class="ligne-2">
-            {% include 'partials/champ.html' with field=partie_form.prenom %}
-            {% include 'partials/champ.html' with field=partie_form.nom %}
-        </div>
-        {% include 'partials/champ.html' with field=partie_form.adresse %}
-        <div class="ligne-2">
-            {% include 'partials/champ.html' with field=partie_form.telephone %}
-            {% include 'partials/champ.html' with field=partie_form.numero_permis %}
-        </div>
-    </section>
-
-    <section class="carte bloc">
-        <h2>Votre véhicule</h2>
-        <div class="ligne-2">
-            {% include 'partials/champ.html' with field=vehicule_form.marque %}
-            {% include 'partials/champ.html' with field=vehicule_form.modele %}
-        </div>
-        {% include 'partials/champ.html' with field=vehicule_form.immatriculation %}
-        <div class="ligne-2">
-            {% include 'partials/champ.html' with field=vehicule_form.compagnie_assurance %}
-            {% include 'partials/champ.html' with field=vehicule_form.numero_police %}
-        </div>
-        {% include 'partials/champ.html' with field=vehicule_form.degats %}
-    </section>
-
-    <section class="carte bloc">
-        <h2>Photos des dommages</h2>
-        {% include 'partials/champ.html' with field=photos_form.photos %}
-    </section>
-
-    <section class="carte bloc">
-        <h2>Circonstances</h2>
-        {% include 'partials/champ.html' with field=partie_form.circonstances %}
-    </section>
+    {% include 'constats/_champs_partie.html' %}
 
     <div class="actions-form">
-        <a class="btn btn-annuler" href="{% url 'home' %}">Annuler</a>
+        <a class="btn btn-contour" href="{% url 'home' %}">Annuler</a>
         <button type="submit" class="btn btn-a">Créer le constat</button>
     </div>
 </form>

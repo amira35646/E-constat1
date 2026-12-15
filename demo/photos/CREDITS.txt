@@ -1,0 +1,7 @@
+Photos de voitures : Wikimedia Commons, redimensionnées.
+voiture_a.jpg  : GPS 56 from New Zealand, CC BY 2.0, https://commons.wikimedia.org/wiki/File:1990%27s_Nissan_Maxima_(22324188870).jpg
+voiture_b.jpg  : Ryanandlenny, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Altima-Accident.jpg
+voiture_b2.jpg : Leonora (Ellie) Enking, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Accidented_Car,_Ooops_Vauxhall_Astra.jpg
+truquee.jpg    : image truquée du projet (voiture_aggravee.jpg)
+facture.jpg    : image générée pour le test « ce n'est pas une voiture »
+voiture_a_truquee.jpg, voiture_b_truquee.jpg : voiture_a.jpg et voiture_b.jpg modifiées (faux dégâts dessinés, flou léger), mêmes auteurs et licences

@@ -2,33 +2,39 @@
 {% block title %}Constats · e-Constat{% endblock %}
 {% block content %}
 
-<h1>Constats</h1>
+<div class="entete-detail">
+    <div>
+        <h1>Constats</h1>
+        <p>{{ constats|length }} constat{{ constats|length|pluralize }} au total</p>
+    </div>
+</div>
 
-<table class="tableau">
-    <thead>
-        <tr>
-            <th>Code</th>
-            <th>Conducteur A</th>
-            <th>Conducteur B</th>
-            <th>Date de l'accident</th>
-            <th>Lieu</th>
-            <th>Statut</th>
-        </tr>
-    </thead>
-    <tbody>
-    {% for constat in constats %}
-        <tr>
-            <td><a href="{% url 'constat_detail' constat.code %}">{{ constat.code }}</a></td>
-            <td>{% with a=constat.partie_a %}{% if a %}{{ a.prenom }} {{ a.nom }}{% else %}—{% endif %}{% endwith %}</td>
-            <td>{% with b=constat.partie_b %}{% if b %}{{ b.prenom }} {{ b.nom }}{% else %}—{% endif %}{% endwith %}</td>
-            <td>{{ constat.date_accident|date:"d/m/Y H:i" }}</td>
-            <td>{{ constat.lieu }}</td>
-            <td><span class="pastille statut-{{ constat.statut }}">{{ constat.get_statut_display }}</span></td>
-        </tr>
-    {% empty %}
-        <tr><td colspan="6">Aucun constat pour le moment.</td></tr>
-    {% endfor %}
-    </tbody>
-</table>
-
+<div class="tableau-conteneur">
+    <table class="tableau">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Conducteur A</th>
+                <th>Conducteur B</th>
+                <th>Date de l'accident</th>
+                <th>Lieu</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for constat in constats %}
+            <tr>
+                <td><a class="plaque" href="{% url 'constat_detail' constat.code %}">{{ constat.code }}</a></td>
+                <td>{% with a=constat.partie_a %}{% if a %}{{ a.prenom }} {{ a.nom }}{% else %}-{% endif %}{% endwith %}</td>
+                <td>{% with b=constat.partie_b %}{% if b %}{{ b.prenom }} {{ b.nom }}{% else %}-{% endif %}{% endwith %}</td>
+                <td>{{ constat.date_accident|date:"d/m/Y H:i" }}</td>
+                <td>{{ constat.lieu }}</td>
+                <td><span class="pastille statut-{{ constat.statut }}">{{ constat.get_statut_display }}</span></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6" class="vide-tableau">Aucun constat pour le moment.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% endblock %}

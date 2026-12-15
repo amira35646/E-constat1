@@ -1,14 +1,19 @@
 {% extends 'base.html' %}
 {% block title %}Connexion · e-Constat{% endblock %}
-{% block conteneur_classe %}conteneur-etroit{% endblock %}
 {% block content %}
-<div class="carte">
-    <h2>Se connecter</h2>
-    <form method="post">
-        {% csrf_token %}
-        {% include 'partials/form.fields.html' %}
-        <button type="submit" class="btn btn-a btn-plein">Se connecter</button>
-    </form>
-    <p class="pied-carte">Pas encore de compte ? <a href="{% url 'inscription' %}">Créer un compte</a></p>
+<div class="acces">
+    <div class="acces-visuel">
+        <p>Retrouvez vos constats et reprenez là où vous en étiez.</p>
+        {% include 'partials/_croquis.html' with cadre='340 -20 510 300' %}
+    </div>
+    <div class="acces-form">
+        <h1>Se connecter</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% include 'partials/form.fields.html' %}
+            <button type="submit" class="btn btn-a btn-plein">Se connecter</button>
+        </form>
+        <p class="pied-carte">Pas encore de compte ? <a href="{% url 'inscription' %}">Créer un compte</a></p>
+    </div>
 </div>
 {% endblock %}

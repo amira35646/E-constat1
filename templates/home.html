@@ -1,26 +1,43 @@
 {% extends 'base.html' %}
+{% block conteneur_classe %}conteneur-accueil{% endblock %}
 {% block content %}
-<section class="hero">
-    <h1>Votre constat amiable, sans papier et sans stress.</h1>
-    <p>Remplissez le constat à deux, ajoutez les photos des dommages, et recevez le PDF final. Chaque photo est vérifiée automatiquement.</p>
+<section class="accroche">
+    <h1>Un accrochage, deux conducteurs, un seul constat.</h1>
+    <p>Chacun remplit sa partie depuis son téléphone, ajoute ses photos, puis valide. Le PDF est prêt pour l'assurance.</p>
 </section>
 
-<section class="duo">
-    <article class="volet volet-a">
-        <span class="volet-lettre">A</span>
-        <h2>Je démarre le constat</h2>
-        <p>Vous créez le constat et recevez un code à donner à l'autre conducteur.</p>
-        <a class="btn btn-a" href="{% if user.is_authenticated %}{% url 'constat_creer' %}{% else %}{% url 'login' %}{% endif %}">Créer un constat</a>
+<div class="route">{% include 'partials/_croquis.html' %}</div>
+
+<section class="cotes">
+    <article class="cote cote-a">
+        <div class="cote-contenu">
+            <h2>Conducteur A :<br>je démarre le constat</h2>
+            <p>Décrivez l'accident et votre véhicule. Vous recevez un code à donner à l'autre conducteur.</p>
+            <a class="btn btn-blanc" href="{% url 'constat_creer' %}">Créer un constat</a>
+        </div>
     </article>
 
-    <article class="volet volet-b">
-        <span class="volet-lettre">B</span>
-        <h2>Je rejoins un constat</h2>
-        <p>L'autre conducteur a déjà commencé ? Saisissez son code.</p>
-        {# L'action sera remplacée à l'étape 5 #}
-        <form class="rejoindre" method="get" action="{% url 'constat_rejoindre' %}">            <input type="text" name="code" placeholder="Code du constat" aria-label="Code du constat" maxlength="12" required>
-            <button type="submit" class="btn btn-b">Rejoindre</button>
-        </form>
+    <article class="cote cote-b">
+        <div class="cote-contenu">
+            <h2>Conducteur B :<br>je rejoins un constat</h2>
+            <p>L'autre conducteur a déjà commencé ? Saisissez le code qu'il vous a transmis.</p>
+            <form class="rejoindre" method="get" action="{% url 'constat_rejoindre' %}">
+                <input type="text" name="code" placeholder="Code du constat" aria-label="Code du constat" maxlength="12" autocomplete="off" required>
+                <button type="submit" class="btn btn-noir">Rejoindre</button>
+            </form>
+        </div>
     </article>
+</section>
+
+<section class="controle">
+    <div>
+        <h2>Chaque photo est contrôlée</h2>
+        <p>Une intelligence artificielle recherche les signes de retouche ou de génération, puis estime la probabilité que la photo soit authentique. En cas de doute, c'est un humain qui tranche.</p>
+    </div>
+    <ul class="legende">
+        <li><strong>Authentique</strong><span>65 % et plus</span><div class="jauge" style="--score: 88%"></div></li>
+        <li><strong>À vérifier manuellement</strong><span>entre 35 et 65 %</span><div class="jauge" style="--score: 50%"></div></li>
+        <li><strong>Suspecte</strong><span>35 % et moins</span><div class="jauge" style="--score: 9%"></div></li>
+    </ul>
 </section>
 {% endblock %}

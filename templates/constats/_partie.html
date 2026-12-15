@@ -1,45 +1,47 @@
-<section class="carte bloc partie partie-{{ role|lower }}">
-    <h2><span class="lettre-role">{{ role }}</span> Conducteur {{ role }}</h2>
+<section class="partie partie-{{ role|lower }}">
+    <div class="partie-titre">
+        <h2>Conducteur {{ role }}</h2>
+        {% if partie %}
+            {% if partie.valide %}<span class="pastille pastille-ok">Partie validée</span>
+            {% else %}<span class="pastille">Pas encore validée</span>{% endif %}
+        {% endif %}
+    </div>
 
+    <div class="partie-corps">
     {% if partie %}
     <dl class="infos">
         <div><dt>Nom</dt><dd>{{ partie.prenom }} {{ partie.nom }}</dd></div>
-        <div><dt>Adresse</dt><dd>{{ partie.adresse }}</dd></div>
         <div><dt>Téléphone</dt><dd>{{ partie.telephone|default:"-" }}</dd></div>
+        <div><dt>Adresse</dt><dd>{{ partie.adresse }}</dd></div>
         <div><dt>Permis</dt><dd>{{ partie.numero_permis }}</dd></div>
         {% if partie.vehicule %}
         <div><dt>Véhicule</dt><dd>{{ partie.vehicule.marque }} {{ partie.vehicule.modele }}</dd></div>
-        <div><dt>Immatriculation</dt><dd>{{ partie.vehicule.immatriculation }}</dd></div>
-        <div><dt>Assurance</dt><dd>{{ partie.vehicule.compagnie_assurance }} ({{ partie.vehicule.numero_police }})</dd></div>
+        <div><dt>Immatriculation</dt><dd><span class="plaque">{{ partie.vehicule.immatriculation }}</span></dd></div>
+        <div><dt>Assurance</dt><dd>{{ partie.vehicule.compagnie_assurance }}</dd></div>
+        <div><dt>N° de police</dt><dd>{{ partie.vehicule.numero_police }}</dd></div>
         {% if partie.vehicule.degats %}
-        <div class="large"><dt>Dégâts</dt><dd>{{ partie.vehicule.degats }}</dd></div>
+        <div class="large"><dt>Dégâts apparents</dt><dd>{{ partie.vehicule.degats|linebreaksbr }}</dd></div>
         {% endif %}
         {% endif %}
         {% if partie.circonstances %}
         <div class="large"><dt>Circonstances</dt><dd>{{ partie.circonstances|linebreaksbr }}</dd></div>
         {% endif %}
     </dl>
-    <p class="validation">
-        {% if partie.valide %}<span class="pastille pastille-ok">Partie validée</span>
-        {% else %}<span class="pastille pastille-attente">Pas encore validée</span>{% endif %}
-    </p>
 
     {% if partie.photos.all %}
     <h3 class="sous-titre">Photos des dommages</h3>
     <div class="photos">
         {% for photo in partie.photos.all %}
         <div class="photo-item">
-            <img src="{{ photo.image.url }}" alt="Photo des dommages" width="220">
+            <a href="{{ photo.image.url }}"><img src="{{ photo.image.url }}" alt="Photo {{ forloop.counter }} des dommages du conducteur {{ role }}"></a>
 
             {% with analyse=photo.analyse %}
             {% if analyse %}
                 <span class="pastille verdict-{{ analyse.verdict }}">{{ analyse.get_verdict_display }}</span>
 
-                {% if analyse.score is not None %}
-                <p class="score-ia">
-                    Probabilité que la photo soit authentique :
-                    <strong>{{ analyse.score_pourcent }} %</strong>
-                </p>
+                {% if analyse.score is not None and analyse.verdict != 'non_voiture' %}
+                <div class="jauge" style="--score: {{ analyse.score_pourcent }}%" aria-hidden="true"></div>
+                <p class="score-ia">Probabilité d'authenticité : <strong>{{ analyse.score_pourcent }} %</strong></p>
                 {% endif %}
 
                 {% if analyse.verdict == 'incertain' %}
@@ -59,6 +61,7 @@
     {% endif %}
 
     {% else %}
-    <p class="vide">En attente : l'autre conducteur n'a pas encore rejoint le constat.</p>
+    <p class="vide">L'autre conducteur n'a pas encore rejoint le constat.</p>
     {% endif %}
+    </div>
 </section>

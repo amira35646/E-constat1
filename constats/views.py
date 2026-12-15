@@ -4,11 +4,12 @@ from django.core.cache import cache
 from django.db import IntegrityError, transaction
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .emails import MAX_INVITATIONS, envoyer_invitation
 from .forms import ConstatForm, InvitationForm, PartieForm, PhotosForm, VehiculeForm
-from .models import AnalyseIA, Constat, Partie
+from .models import AnalyseIA, Constat, Partie, Photo
 from .services import ajouter_photos
 from .pdf import generer_pdf_constat
 
@@ -306,6 +307,48 @@ def modifier_ma_partie(request, code):
         'vehicule_form': vehicule_form,
         'photos_form': photos_form,
     })
+
+
+# ---------- Étape 6 : chaque conducteur valide sa partie ----------
+VERDICTS_VALIDABLES = (AnalyseIA.Verdict.AUTHENTIQUE, AnalyseIA.Verdict.INCERTAIN)
+
+
+@login_required
+@require_POST
+def valider_ma_partie(request, code):
+    """Verrouille la partie du conducteur ; finalise le constat si les deux parties sont validées."""
+    constat = get_object_or_404(Constat, code=code.upper())
+
+    with transaction.atomic():
+        partie = get_object_or_404(Partie, constat=constat, conducteur=request.user)
+
+        if partie.valide:
+            messages.info(request, "Votre partie est déjà validée.")
+            return redirect('constat_detail', code=constat.code)
+
+        # Refus si une photo est suspecte, hors sujet, en erreur ou pas encore analysée
+        bloquantes = partie.photos.exclude(analyse__verdict__in=VERDICTS_VALIDABLES).count()
+        if bloquantes:
+            s = 's' if bloquantes > 1 else ''
+            messages.error(request, f"Validation impossible : {bloquantes} photo{s} signalée{s} ou non analysée{s}. "
+                                    "Utilisez « Modifier ma partie » pour supprimer ou remplacer.")
+            return redirect('constat_detail', code=constat.code)
+
+        partie.valide = True
+        partie.date_validation = timezone.now()
+        partie.save(update_fields=['valide', 'date_validation'])
+
+        finalise = constat.est_complet
+        if finalise:
+            constat.statut = Constat.Statut.FINALISE
+            constat.save(update_fields=['statut', 'updated_at'])
+
+    if finalise:
+        messages.success(request, "Votre partie est validée. Le constat est finalisé.")
+    else:
+        messages.success(request, "Votre partie est validée. Le constat sera finalisé "
+                                  "quand l'autre conducteur aura validé la sienne.")
+    return redirect('constat_detail', code=constat.code)
 
 
 @login_required
